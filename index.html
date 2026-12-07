@@ -1309,12 +1309,60 @@ var PHOTO_DATA = [
           }
           if (lightbox.classList.contains("open") && cur === i) showLb(i);
         }
+        /* One pick can carry up to 48 photos: they land on the tree in
+           selection order, cycling to fill any gaps; picks beyond the
+           48 spots are dropped. WeChat's in-app album picker hands back
+           at most 9 photos per selection, so picks also ACCUMULATE into
+           userPhotoUrls instead of replacing each other: tap, pick 9,
+           tap again, pick 9 more… until all 48 spots are filled.
+           Every photo is downscaled through a canvas before it goes on
+           the tree (the cards render small; 720px on the long edge is
+           plenty even for the lightbox) and the files are processed one
+           at a time, so 48 full-size phone photos never sit decoded in
+           memory all at once. */
+        var userPhotoUrls = [];
+        var PHOTO_EDGE = 720;
+        function compressPhoto(file, done){
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function(){
+            var w = img.naturalWidth || img.width || 0;
+            var h = img.naturalHeight || img.height || 0;
+            var scale = Math.min(1, PHOTO_EDGE / Math.max(w, h));
+            if (!w || !h || (scale >= 1 && file.size <= 300 * 1024)){ done(url); return; }
+            try {
+              var c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(w * scale));
+              c.height = Math.max(1, Math.round(h * scale));
+              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+              URL.revokeObjectURL(url);
+              done(c.toDataURL("image/jpeg", 0.82));
+            } catch (e) { done(url); }
+          };
+          img.onerror = function(){ done(url); };
+          img.src = url;
+        }
+        var filling = false;
         function fillPhotos(fileList){
           var files = Array.prototype.filter.call(fileList || [], function(f){ return f.type && f.type.indexOf("image/") === 0; });
           if (!files.length){ toast("没有读到图片，再选一次试试"); return; }
-          var urls = files.map(function(f){ return URL.createObjectURL(f); });
-          for (var i=0;i<photos.length;i++) setPhoto(i, urls[i % urls.length], "我的照片");
-          toast(files.length >= photos.length ? "整棵树都是你的照片了" : files.length + " 张照片已经铺满整棵树");
+          if (filling){ toast("正在放入照片，稍等一下下"); return; }
+          var room = photos.length - userPhotoUrls.length;
+          if (room <= 0){ toast("48 张已经放满整棵树了"); return; }
+          files = files.slice(0, room);
+          filling = true;
+          toast("正在放入 " + files.length + " 张照片…");
+          var i = 0;
+          (function next(){
+            if (i >= files.length){
+              filling = false;
+              for (var j=0;j<photos.length;j++) setPhoto(j, userPhotoUrls[j % userPhotoUrls.length], "我的照片");
+              if (userPhotoUrls.length >= photos.length) toast("整棵树都是你的照片了");
+              else toast("已放入 " + userPhotoUrls.length + " 张，再点一次这个按钮可以接着选，直到放满整棵树");
+              return;
+            }
+            compressPhoto(files[i], function(u){ userPhotoUrls.push(u); i++; next(); });
+          })();
         }
         $("#btnFill").addEventListener("click", function(){ fileInput.click(); });
         fileInput.addEventListener("change", function(){
@@ -1323,10 +1371,10 @@ var PHOTO_DATA = [
         });
 
         /* ---------- 一键放入全部照片 (on the main tree screen): one tap
-           opens the album for a multi-pick; the chosen photos pour over
-           all 48 spots at once, cycling to fill any gaps — the same
-           fillPhotos the 照片小屋 button uses, just reachable from the
-           main controls in every scene. -------------------------- */
+           opens the album for a multi-pick; picks accumulate (see
+           fillPhotos) and pour over all 48 spots, cycling to fill any
+           gaps — the same fillPhotos the 照片小屋 button uses, just
+           reachable from the main controls in every scene. --------- */
         var fillAllInput = $("#fillAllInput");
         $("#btnFillAll").addEventListener("click", function(){ fillAllInput.click(); });
         fillAllInput.addEventListener("change", function(){
