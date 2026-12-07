@@ -60,9 +60,9 @@
       /* the video's single line of text: a small, thin, white
          "Merry Christmas" floating just above the treetop, always there */
       #mcLabel{ position:fixed; left:50%; transform:translateX(calc(-50% + var(--tshift,0px))); z-index:12; pointer-events:none; white-space:nowrap; transition:opacity .8s ease;
-        font-family:Georgia,"Times New Roman","Songti SC",serif; font-style:italic; font-weight:300;
-        font-size:clamp(13px,1.9vmin,17px); letter-spacing:.42em; text-indent:.42em;
-        color:rgba(255,244,248,.95); text-shadow:0 0 16px rgba(246,195,218,.4),0 1px 3px rgba(0,0,0,.6); }
+        font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT","STKaiti","Kaiti SC",cursive; font-weight:400;
+        font-size:clamp(18px,2.6vmin,24px); letter-spacing:.06em;
+        color:#ffe9d2; text-shadow:0 0 18px rgba(255,190,120,.5),0 0 10px rgba(246,195,218,.35),0 1px 3px rgba(0,0,0,.6); }
       /* while the ceremony runs, the floating label steps aside: the
          blessing column on the right carries the words instead */
       body.ceremony #mcLabel{ opacity:0; }
@@ -153,10 +153,8 @@
       #snow{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:30; }
 
       /* ---------- header ---------- */
-      header{ position:fixed; top:0; left:0; right:0; z-index:20; text-align:center; padding:18px 16px 0; pointer-events:none; }
-      header h1{ margin:0; font-weight:600; font-size:clamp(30px,5.4vmin,46px); letter-spacing:.2em; text-indent:.2em; line-height:1.3;
-        color:#fff8fa; text-shadow:0 2px 26px rgba(246,195,218,.42),0 1px 3px rgba(0,0,0,.5); }
-      header p{ margin:8px 0 0; font-size:12.5px; color:var(--ink-dim); letter-spacing:.22em; line-height:1.7;
+      header{ position:fixed; top:0; left:0; right:0; z-index:20; text-align:center; padding:14px 16px 0; pointer-events:none; }
+      header p{ margin:0; font-size:12.5px; color:var(--ink-dim); letter-spacing:.22em; line-height:1.7;
         font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC",serif; }
       header p .latin{ font-size:18px; letter-spacing:.04em; color:#f8d3e4; margin-right:9px; }
 
@@ -420,7 +418,7 @@
          it stands complete (see the ceremony pose in layout()) and
          the words take the right side of the screen */
       #blessing{ position:fixed; z-index:15; pointer-events:none; transition:opacity 1s ease;
-        right:4.5vw; top:calc(50% + var(--vtop,0px)); transform:translateY(-50%); text-align:left; max-width:44vw; }
+        right:2.6vw; top:calc(39% + var(--vtop,0px)); transform:translateY(-50%); text-align:left; max-width:44vw; }
       #blessing.done{ opacity:0; }
       /* 下一步: appears only once every blessing line has been read;
          tapping it lets the photos fly onto the tree and only then do
@@ -434,21 +432,23 @@
         transition:opacity .6s ease, transform .6s ease, visibility .6s ease; }
       #btnNext.show{ opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0); }
       .b-line{ opacity:0; transform:translateY(16px); transition:opacity 1.1s ease, transform 1.1s ease;
-        font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC",serif;
-        color:#fff7fa; font-size:clamp(17px,2.5vmin,23px); line-height:2.3; letter-spacing:.17em; white-space:nowrap;
-        text-shadow:0 1px 18px rgba(246,195,218,.4),0 1px 3px rgba(0,0,0,.65); }
+        font-family:"STKaiti","Kaiti SC","KaiTi","FZKai-Z03","楷体","Songti SC","STSong","Songti TC",serif;
+        color:#fff8ec; font-size:clamp(18px,2.6vmin,24px); line-height:2.25; letter-spacing:.16em; white-space:nowrap;
+        text-shadow:0 0 16px rgba(255,190,120,.30),0 1px 18px rgba(246,195,218,.38),0 1px 3px rgba(0,0,0,.65); }
       .b-line.show{ opacity:1; transform:none; }
-      .b-line.b-latin{ font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive; font-size:clamp(32px,4.8vmin,46px); line-height:1.25; letter-spacing:.02em; }
-      .b-line.b-to{ font-size:clamp(13px,1.9vmin,17px); letter-spacing:.34em; color:rgba(248,211,228,.95); margin:4px 0 8px; }
-      .b-line.b-big{ font-size:clamp(20px,2.9vmin,27px); font-weight:600; letter-spacing:.2em; }
+      .b-line.b-latin{ font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive; font-size:clamp(34px,5vmin,48px); line-height:1.25; letter-spacing:.02em; color:#ffdca8;
+        text-shadow:0 0 20px rgba(255,190,120,.5),0 1px 3px rgba(0,0,0,.6); }
+      .b-line.b-to{ font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC",serif; font-size:clamp(13px,1.9vmin,17px); letter-spacing:.34em; color:rgba(248,211,228,.95); margin:4px 0 8px; }
+      .b-line.b-big{ font-size:clamp(22px,3.1vmin,29px); font-weight:600; letter-spacing:.22em; color:#ffe3a8;
+        text-shadow:0 0 18px rgba(255,190,120,.45),0 1px 3px rgba(0,0,0,.6); }
       @media (min-width:760px){
-        #blessing{ right:5vw; max-width:none; }
+        #blessing{ right:3vw; max-width:none; }
       }
       @media (max-width:759px){
-        #blessing{ right:3.5vw; max-width:45vw; }
-        .b-line{ white-space:normal; font-size:14px; line-height:1.75; letter-spacing:.12em; }
-        .b-line.b-latin{ font-size:26px; white-space:normal; }
-        .b-line.b-big{ font-size:17.5px; }
+        #blessing{ right:2vw; max-width:45vw; }
+        .b-line{ white-space:normal; font-size:15px; line-height:1.8; letter-spacing:.12em; }
+        .b-line.b-latin{ font-size:28px; white-space:normal; }
+        .b-line.b-big{ font-size:19px; }
         .b-line.b-to{ font-size:12px; letter-spacing:.24em; margin:2px 0 6px; }
       }
       /* ---------- 《铃儿响叮当》 (Jingle Bells): the track is baked into
@@ -683,7 +683,6 @@
     <div id="meteors" aria-hidden="true"></div>
 
     <header>
-      <h1 class="hand">圣诞快乐，<span id="whoName">亲爱的姐姐</span></h1>
       <p><span class="latin">Merry Christmas</span>一棵由 48 张拍立得拼成的树<span class="hint"> · 拖动旋转，点照片放大<span class="hint-gift">，点树下礼物拆祝福</span></span><span class="cd" id="countdown"></span></p>
     </header>
     <div id="mcLabel" aria-hidden="true">Merry Christmas</div>
@@ -748,18 +747,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 18.2V6.4L19 4.4v11.4"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.3" cy="15.8" r="2.7"/></svg>
           <span id="musicLabel">音乐</span>
         </button>
-        <button class="act" id="btnMyMusic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 18.2V6.4L19 4.4v11.4"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.3" cy="15.8" r="2.7"/><path d="M20.8 1.6v4.2M18.7 3.7h4.2"/></svg>
-          添加音乐
-        </button>
-        <button class="act" id="btnNetease">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 18.2V6.4L19 4.4v11.4"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.3" cy="15.8" r="2.7"/><path d="M15.5 3.5h5v5M20.5 3.5 14 10"/></svg>
-          网易云音乐
-        </button>
-        <button class="act" id="btnQQMusic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 18.2V6.4L19 4.4v11.4"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.3" cy="15.8" r="2.7"/><path d="M15.5 3.5h5v5M20.5 3.5 14 10"/></svg>
-          QQ音乐
-        </button>
         <button class="act swatch-btn" id="btnLights" aria-label="切换树光颜色" title="树光：粉月光（点我换颜色）">
           <span class="swatch" id="lightSwatch"></span>
         </button>
@@ -770,7 +757,6 @@
     <input type="file" id="fileInput" accept="image/*" multiple hidden />
     <input type="file" id="fillAllInput" accept="image/*" multiple hidden />
     <input type="file" id="swapInput" accept="image/*" hidden />
-    <input type="file" id="musicInput" accept="audio/*" hidden />
 
     <div id="toast" role="status"></div>
 
@@ -1636,13 +1622,10 @@ var PHOTO_DATA = [
            by the hidden #bgm <audio> element, looping. It starts the
            moment the envelope is opened — that tap is the user gesture
            browsers require before audio may play — and the 音乐 button
-           pauses / resumes it. 「添加音乐」 lets the viewer pick a song
-           from their own phone instead: the file plays from memory for
-           this visit only and replaces the baked track. */
+           pauses / resumes it. */
         var bgm = $("#bgm");
         var musicStarted = false, musicOn = false;
         var trackName = "铃儿响叮当";
-        var myMusicURL = null;
         function startMusic(){
           if (musicStarted) return;
           musicStarted = true; musicOn = true;
@@ -1676,67 +1659,6 @@ var PHOTO_DATA = [
           $("#musicLabel").textContent = musicOn ? trackName : "音乐";
           $("#btnMusic").classList.toggle("playing", musicOn);
         });
-        /* 添加音乐： the viewer picks an audio file from their own
-           device; it becomes the tree's music right away (or waits for
-           the envelope if they somehow get here first) */
-        var musicInput = $("#musicInput");
-        $("#btnMyMusic").addEventListener("click", function(){ musicInput.click(); });
-        musicInput.addEventListener("change", function(){
-          var f = musicInput.files && musicInput.files[0];
-          musicInput.value = "";
-          if (!f) return;
-          if (myMusicURL) URL.revokeObjectURL(myMusicURL);
-          myMusicURL = URL.createObjectURL(f);
-          bgm.src = myMusicURL;
-          bgm.loop = true;
-          trackName = (f.name || "我的音乐").replace(/\.[^.]+$/, "");
-          if (trackName.length > 14) trackName = trackName.slice(0, 14);
-          if (!trackName) trackName = "我的音乐";
-          if (!musicStarted){
-            toast("歌选好啦，拆开信封就会响起《" + trackName + "》", 3400);
-            return;
-          }
-          musicOn = true;
-          var p = bgm.play();
-          if (p && p.catch) p.catch(function(){});
-          $("#musicLabel").textContent = trackName;
-          $("#btnMusic").classList.add("playing");
-          toast("换上你的歌啦：《" + trackName + "》", 3200);
-        });
-        /* 用音乐软件放歌： the page never asks for anyone's music-app
-           account — these two entries simply hand over to the app the
-           viewer already uses and is already signed into on their own
-           phone. The app is tried first through its URL scheme; if the
-           page is still in front after a moment (app not installed),
-           the service's official website opens instead. The viewer
-           picks a song there, plays it, and comes back to the tree.
-           The page's own track pauses first, so the two never play
-           over each other. */
-        function openMusicApp(scheme, web, name){
-          if (musicStarted && !bgm.paused){
-            bgm.pause(); musicOn = false;
-            $("#musicLabel").textContent = "音乐";
-            $("#btnMusic").classList.remove("playing");
-          }
-          toast("正在打开" + name + "：用你自己的账号选好歌播放，再切回来看树", 4200);
-          var jumped = false;
-          function onVis(){ if (document.hidden) jumped = true; }
-          document.addEventListener("visibilitychange", onVis);
-          var a = document.createElement("a");
-          a.href = scheme; a.style.display = "none";
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function(){
-            document.removeEventListener("visibilitychange", onVis);
-            if (!jumped && !document.hidden) window.open(web, "_blank", "noopener");
-          }, 1500);
-        }
-        $("#btnNetease").addEventListener("click", function(){
-          openMusicApp("orpheus://", "https://music.163.com/", "网易云音乐");
-        });
-        $("#btnQQMusic").addEventListener("click", function(){
-          openMusicApp("qqmusic://", "https://y.qq.com/", "QQ音乐");
-        });
-
         /* ---------- snow ---------- */
         var cv = $("#snow"), ctx = cv.getContext("2d"), flakes = [];
         function snowInit(){
