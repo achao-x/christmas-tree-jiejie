@@ -883,10 +883,11 @@ var PHOTO_DATA = [
           var vs = viewSize();
           var w = vs.w, h = vs.h;
           var mob = w < 640;
-          /* the tree — and with it the whole light-beam ceremony — is centred
-             on the visible screen itself, on phones above all: the seed of
-             light starts at the exact middle and the tree grows around it */
-          var CY = vs.oy + h * 0.5 + 6;
+          /* the tree — and with it the whole light-beam ceremony — sits a
+             little above the visible screen's middle, on phones above
+             all: the seed of light starts there and the tree grows
+             around it, leaving more breathing room above the controls */
+          var CY = vs.oy + h * 0.46 + 6;
           viewCX = vs.ox + w/2;
           /* ceremony pose targets: the tree grows up at the exact
              centre of the screen first; only once it stands complete
