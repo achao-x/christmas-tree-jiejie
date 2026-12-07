@@ -21,13 +21,15 @@
         background:#000; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
       }
       button{ font-family:inherit; cursor:pointer; min-height:40px; }
-      /* refined type system: an elegant Chinese serif carries every
-         display line — envelope, title, blessing, captions — with
-         wide, calm letter spacing; the script face stays for the
-         Latin flourishes, and the plain sans is kept only for small
-         functional labels, so nothing reads cheap or default */
+      /* refined type system: one elegant Chinese serif carries the
+         whole page — envelope, title, blessing, captions and every
+         control label alike — set with wide, calm letter spacing and
+         generous line height, so the words feel typeset rather than
+         typed; the script face stays for the Latin flourishes, and
+         the plain sans survives only inside photo captions' dates */
       .hand{ font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif; letter-spacing:.08em; }
       .latin{ font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive; }
+      .serif{ font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif; }
 
       /* ---------- scenes ---------- */
       .scene{ position:fixed; inset:0; opacity:0; transition:opacity 1.1s ease; pointer-events:none; }
@@ -152,9 +154,9 @@
 
       /* ---------- header ---------- */
       header{ position:fixed; top:0; left:0; right:0; z-index:20; text-align:center; padding:18px 16px 0; pointer-events:none; }
-      header h1{ margin:0; font-weight:500; font-size:clamp(29px,5.2vmin,44px); letter-spacing:.16em; text-indent:.16em;
-        color:#fff8fa; text-shadow:0 2px 24px rgba(246,195,218,.38),0 1px 3px rgba(0,0,0,.5); }
-      header p{ margin:7px 0 0; font-size:12.5px; color:var(--ink-dim); letter-spacing:.2em;
+      header h1{ margin:0; font-weight:600; font-size:clamp(30px,5.4vmin,46px); letter-spacing:.2em; text-indent:.2em; line-height:1.3;
+        color:#fff8fa; text-shadow:0 2px 26px rgba(246,195,218,.42),0 1px 3px rgba(0,0,0,.5); }
+      header p{ margin:8px 0 0; font-size:12.5px; color:var(--ink-dim); letter-spacing:.22em; line-height:1.7;
         font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC",serif; }
       header p .latin{ font-size:18px; letter-spacing:.04em; color:#f8d3e4; margin-right:9px; }
 
@@ -244,13 +246,14 @@
       .lb-actions{ position:absolute; left:50%; transform:translateX(-50%); bottom:calc(20px + env(safe-area-inset-bottom));
         display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:max-content; max-width:94vw; }
       #lightbox .lb-actions button{ position:static; border:1px solid var(--panel-line); background:rgba(20,22,40,.7); color:var(--ink);
-        border-radius:999px; padding:9px 18px; font-size:13.5px; letter-spacing:.1em; backdrop-filter:blur(6px); }
+        font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+        border-radius:999px; padding:9px 18px; font-size:14px; letter-spacing:.12em; backdrop-filter:blur(6px); }
       #lightbox .lb-actions button.playing{ background:linear-gradient(180deg,#fff7fa,#f6d7e6); color:#4a2436; font-weight:600; border-color:#ffeef5; }
       /* 换成我的照片 is the one action viewers come to the lightbox for:
          render it as the bright primary pill so it cannot be missed
          between the two dimmer side actions. */
       #lightbox .lb-actions #lbSwap{ background:linear-gradient(180deg,#fff7fa,#f6d7e6); color:#4a2436; font-weight:600; border-color:#ffeef5;
-        padding:11px 22px; font-size:14.5px; letter-spacing:.12em; box-shadow:0 4px 18px rgba(246,195,218,.4); }
+        padding:11px 22px; font-size:15px; letter-spacing:.14em; box-shadow:0 4px 18px rgba(246,195,218,.4); }
       header p .cd{ color:#f3c6da; letter-spacing:.14em; }
       @media (prefers-reduced-motion: reduce){ .bokeh-dot{ animation:none !important; } }
 
@@ -258,11 +261,13 @@
       #controls{ position:fixed; left:0; right:0; bottom:0; z-index:25; display:flex; flex-direction:column; align-items:center; gap:10px;
         padding:10px 12px calc(14px + env(safe-area-inset-bottom) + var(--vshift,0px)); }
       .seg{ display:flex; flex-wrap:wrap; justify-content:center; max-width:94vw; background:var(--panel); border:1px solid var(--panel-line); border-radius:999px; padding:4px; backdrop-filter:blur(10px); }
-      .seg button{ border:0; background:transparent; color:var(--ink-dim); padding:6px 16px; border-radius:999px; font-size:13.5px; letter-spacing:.16em; transition:all .25s; }
+      .seg button{ border:0; background:transparent; color:var(--ink-dim); padding:6px 16px; border-radius:999px; font-size:14px; letter-spacing:.18em;
+        font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif; transition:all .25s; }
       .seg button.on{ background:linear-gradient(180deg,#fff7fa,#f6d7e6); color:#4a2436; font-weight:600; box-shadow:0 2px 12px rgba(246,195,218,.35); }
       .actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
       .act{ border:1px solid var(--panel-line); background:var(--panel); color:var(--ink); backdrop-filter:blur(10px);
-        border-radius:999px; padding:8px 18px; font-size:13.5px; letter-spacing:.12em; display:inline-flex; align-items:center; gap:7px; transition:all .25s; }
+        font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+        border-radius:999px; padding:8px 18px; font-size:14px; letter-spacing:.14em; display:inline-flex; align-items:center; gap:7px; transition:all .25s; }
       .act:hover{ border-color:#f3c6da; color:#ffeef5; }
       .act.armed{ background:linear-gradient(180deg,#fff7fa,#f6d7e6); border-color:#ffeef5; color:#4a2436; font-weight:600; }
       .act svg{ width:16px; height:16px; flex:none; }
@@ -284,7 +289,8 @@
       .gift-card .g-text{ font-size:20px; line-height:1.8; letter-spacing:.05em; margin:8px 0 6px; color:#6b4252; min-height:56px; }
       .gift-card .g-from{ font-size:12px; letter-spacing:.24em; color:#b08a97; margin-bottom:18px; }
       .gift-card .g-btns{ display:flex; gap:8px; justify-content:center; }
-      .gift-card .g-btns button{ border-radius:999px; padding:10px 20px; font-size:14px; letter-spacing:.1em; border:1px solid #e3b25e; background:#fff; color:#8a5a17; }
+      .gift-card .g-btns button{ border-radius:999px; padding:10px 20px; font-size:14.5px; letter-spacing:.12em; border:1px solid #e3b25e; background:#fff; color:#8a5a17;
+        font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif; }
       .gift-card .g-btns button.primary{ background:linear-gradient(180deg,#fff7fa,#f6d7e6); border-color:#f9dce9; color:#4a2436; font-weight:600; }
 
       /* ---------- lightbox ---------- */
@@ -358,7 +364,7 @@
       .env-letter{ position:absolute; left:4.5%; right:4.5%; top:10px; height:196px; background:#fffaf0; border-radius:8px;
         box-shadow:0 6px 24px rgba(0,0,0,.3); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
         z-index:1; transition:transform .85s cubic-bezier(.3,.7,.3,1) .25s; }
-      .env-letter-title{ font-size:35px; font-weight:500; letter-spacing:.22em; text-indent:.22em; color:#9c3a58; }
+      .env-letter-title{ font-size:37px; font-weight:600; letter-spacing:.26em; text-indent:.26em; color:#9c3a58; }
       .env-letter-sub{ font-size:22px; color:#bd6d8a; }
       #envelope.open .env-letter{ transform:translateY(-64px); }
       .env-pocket{ position:absolute; inset:0; z-index:2; background:linear-gradient(165deg,#f4e7cb,#ecd9b4);
@@ -410,8 +416,9 @@
       body.ceremony:not(.photos-in) .photo{ opacity:0; }
       body.ceremony .gift{ opacity:0; pointer-events:none; }
       /* during the ceremony the blessing stands at the tree's right:
-         the tree waits left of centre (see the ceremony pose in
-         layout()) and the words take the right side of the screen */
+         the tree grows at the centre, then glides left of centre once
+         it stands complete (see the ceremony pose in layout()) and
+         the words take the right side of the screen */
       #blessing{ position:fixed; z-index:15; pointer-events:none; transition:opacity 1s ease;
         right:4.5vw; top:calc(50% + var(--vtop,0px)); transform:translateY(-50%); text-align:left; max-width:44vw; }
       #blessing.done{ opacity:0; }
@@ -428,21 +435,21 @@
       #btnNext.show{ opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0); }
       .b-line{ opacity:0; transform:translateY(16px); transition:opacity 1.1s ease, transform 1.1s ease;
         font-family:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC",serif;
-        color:#fff7fa; font-size:clamp(16px,2.4vmin,22px); line-height:2.15; letter-spacing:.14em; white-space:nowrap;
-        text-shadow:0 1px 16px rgba(246,195,218,.35),0 1px 3px rgba(0,0,0,.65); }
+        color:#fff7fa; font-size:clamp(17px,2.5vmin,23px); line-height:2.3; letter-spacing:.17em; white-space:nowrap;
+        text-shadow:0 1px 18px rgba(246,195,218,.4),0 1px 3px rgba(0,0,0,.65); }
       .b-line.show{ opacity:1; transform:none; }
       .b-line.b-latin{ font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive; font-size:clamp(32px,4.8vmin,46px); line-height:1.25; letter-spacing:.02em; }
       .b-line.b-to{ font-size:clamp(13px,1.9vmin,17px); letter-spacing:.34em; color:rgba(248,211,228,.95); margin:4px 0 8px; }
-      .b-line.b-big{ font-size:clamp(19px,2.8vmin,26px); font-weight:500; letter-spacing:.18em; }
+      .b-line.b-big{ font-size:clamp(20px,2.9vmin,27px); font-weight:600; letter-spacing:.2em; }
       @media (min-width:760px){
         #blessing{ right:5vw; max-width:none; }
       }
       @media (max-width:759px){
         #blessing{ right:3.5vw; max-width:45vw; }
-        .b-line{ white-space:normal; font-size:13.5px; line-height:1.62; letter-spacing:.1em; }
-        .b-line.b-latin{ font-size:25px; white-space:normal; }
-        .b-line.b-big{ font-size:16.5px; }
-        .b-line.b-to{ font-size:11.5px; letter-spacing:.22em; margin:2px 0 6px; }
+        .b-line{ white-space:normal; font-size:14px; line-height:1.75; letter-spacing:.12em; }
+        .b-line.b-latin{ font-size:26px; white-space:normal; }
+        .b-line.b-big{ font-size:17.5px; }
+        .b-line.b-to{ font-size:12px; letter-spacing:.24em; margin:2px 0 6px; }
       }
       /* ---------- 《铃儿响叮当》 (Jingle Bells): the track is baked into
          the page as a local audio file, loops, and starts the moment the
@@ -459,8 +466,8 @@
         .moon{ width:40px; height:40px; top:2.5%; right:4%; }
         header p{ font-size:12px; }
         header p .hint{ display:none; }
-        .seg button{ padding:5px 9px; font-size:12px; }
-        .act{ padding:8px 13px; font-size:13px; }
+        .seg button{ padding:5px 9px; font-size:12.5px; }
+        .act{ padding:8px 13px; font-size:13.5px; }
         .lb-btn{ width:44px; height:44px; }
       }
       @media (prefers-reduced-motion: reduce){
@@ -745,6 +752,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 18.2V6.4L19 4.4v11.4"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.3" cy="15.8" r="2.7"/><path d="M20.8 1.6v4.2M18.7 3.7h4.2"/></svg>
           添加音乐
         </button>
+        <button class="act" id="btnNetease">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 18.2V6.4L19 4.4v11.4"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.3" cy="15.8" r="2.7"/><path d="M15.5 3.5h5v5M20.5 3.5 14 10"/></svg>
+          网易云音乐
+        </button>
+        <button class="act" id="btnQQMusic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 18.2V6.4L19 4.4v11.4"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.3" cy="15.8" r="2.7"/><path d="M15.5 3.5h5v5M20.5 3.5 14 10"/></svg>
+          QQ音乐
+        </button>
         <button class="act swatch-btn" id="btnLights" aria-label="切换树光颜色" title="树光：粉月光（点我换颜色）">
           <span class="swatch" id="lightSwatch"></span>
         </button>
@@ -887,12 +902,17 @@ var PHOTO_DATA = [
              light starts at the exact middle and the tree grows around it */
           var CY = vs.oy + h * 0.5 + 6;
           viewCX = vs.ox + w/2;
-          /* ceremony pose targets: tree left + smaller while the
-             blessing is read on its right; snapped instantly before
-             the envelope opens, eased back on 「下一步」 */
+          /* ceremony pose targets: the tree grows up at the exact
+             centre of the screen first; only once it stands complete
+             (grownPose, set by startIntro when the growth finishes)
+             does it glide a little to the left and shrink slightly,
+             leaving the right side of the screen to the blessing —
+             and 「下一步」 eases it back to the centre */
           if (document.body.classList.contains("ceremony") && !poseReleased){
-            treeShiftT = -(w < 640 ? w*0.20 : (w < 760 ? w*0.18 : w*0.15));
-            cerZoomT = w < 640 ? 0.75 : (w < 760 ? 0.85 : 0.9);
+            if (grownPose){
+              treeShiftT = -(w < 640 ? w*0.20 : (w < 760 ? w*0.18 : w*0.15));
+              cerZoomT = w < 640 ? 0.75 : (w < 760 ? 0.85 : 0.9);
+            } else { treeShiftT = 0; cerZoomT = 1; }
             if (!envOpened){ treeShift = treeShiftT; cerZoom = cerZoomT; }
           } else { treeShiftT = 0; cerZoomT = 1; }
           var hFactor = mob ? 0.54 : 0.565;
@@ -1081,15 +1101,17 @@ var PHOTO_DATA = [
            applied inside projectPt, so the particle tree, the golden
            ribbon and the photos all scale together around the centre */
         var zoom = 1, zoomTarget = 1;
-        /* ceremony pose: while the blessing lines are being read the
-           whole tree waits shifted left of centre and a little smaller,
-           leaving the right side of the screen to the words; tapping
-           「下一步」 releases the pose and the tree glides back to the
-           centre at full size while the photos fly onto it. The pose
-           lives inside projectPt, so the particles, the photos, the
-           halo and the ground rings all move as one piece. */
+        /* ceremony pose: the tree grows at the centre of the screen;
+           once it stands complete, grownPose flips and the whole tree
+           glides a little left and slightly smaller, leaving the right
+           side of the screen to the blessing words; tapping 「下一步」
+           releases the pose and the tree glides back to the centre at
+           full size while the photos fly onto it. The pose lives
+           inside projectPt, so the particles, the photos, the halo
+           and the ground rings all move as one piece. */
         var treeShift = 0, treeShiftT = 0, cerZoom = 1, cerZoomT = 1;
         var poseReleased = false, lastTShift = "0px";
+        var grownPose = false; /* true only once the growth has finished */
         /* galaxy view state: in star-river mode the whole galaxy —
            photos, stardust and nebulae — is one piece the visitor can
            pan up/down/left/right, pinch or wheel to zoom, and spin a
@@ -1681,6 +1703,39 @@ var PHOTO_DATA = [
           $("#btnMusic").classList.add("playing");
           toast("换上你的歌啦：《" + trackName + "》", 3200);
         });
+        /* 用音乐软件放歌： the page never asks for anyone's music-app
+           account — these two entries simply hand over to the app the
+           viewer already uses and is already signed into on their own
+           phone. The app is tried first through its URL scheme; if the
+           page is still in front after a moment (app not installed),
+           the service's official website opens instead. The viewer
+           picks a song there, plays it, and comes back to the tree.
+           The page's own track pauses first, so the two never play
+           over each other. */
+        function openMusicApp(scheme, web, name){
+          if (musicStarted && !bgm.paused){
+            bgm.pause(); musicOn = false;
+            $("#musicLabel").textContent = "音乐";
+            $("#btnMusic").classList.remove("playing");
+          }
+          toast("正在打开" + name + "：用你自己的账号选好歌播放，再切回来看树", 4200);
+          var jumped = false;
+          function onVis(){ if (document.hidden) jumped = true; }
+          document.addEventListener("visibilitychange", onVis);
+          var a = document.createElement("a");
+          a.href = scheme; a.style.display = "none";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){
+            document.removeEventListener("visibilitychange", onVis);
+            if (!jumped && !document.hidden) window.open(web, "_blank", "noopener");
+          }, 1500);
+        }
+        $("#btnNetease").addEventListener("click", function(){
+          openMusicApp("orpheus://", "https://music.163.com/", "网易云音乐");
+        });
+        $("#btnQQMusic").addEventListener("click", function(){
+          openMusicApp("qqmusic://", "https://y.qq.com/", "QQ音乐");
+        });
 
         /* ---------- snow ---------- */
         var cv = $("#snow"), ctx = cv.getContext("2d"), flakes = [];
@@ -2011,31 +2066,53 @@ var PHOTO_DATA = [
           }
         }
         buildParticles();
-        /* the tree topper: a heart drawn from pink particles — points
-           sampled along the classic heart curve, with two smaller
-           copies nested inside so the heart reads as a soft cluster
-           of light rather than an outline. Each mote twinkles on its
-           own clock, like the rest of the tree. */
+        /* the tree topper: a heart drawn from fine pink particles.
+           Two layers make it read as a real heart of light instead of
+           a wobbly outline: a dense silhouette of small motes spaced
+           evenly along the classic heart curve, and a body of even
+           finer motes scattered inside that silhouette (rejection-
+           sampled against the curve's own polygon), so the heart is
+           filled and glows from within. Every mote is small — the
+           delicacy is the point — and twinkles on its own clock,
+           like the rest of the tree. */
         var HEART_PTS = [];
         (function(){
           function heartXY(t){
             var s = Math.sin(t);
             return [16*s*s*s, 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)];
           }
-          for (var i=0;i<44;i++){
-            var xy = heartXY(i/44*Math.PI*2);
-            HEART_PTS.push({ hx:xy[0], hy:xy[1], sz:0.9 + Math.random()*0.9, twP:Math.random()*Math.PI*2, twS:0.6 + Math.random()*1.3 });
+          /* the silhouette: many small motes, evenly spaced, so the
+             rim reads as one smooth unbroken line of light */
+          var N_OUT = 120;
+          for (var i=0;i<N_OUT;i++){
+            var xy = heartXY(i/N_OUT*Math.PI*2);
+            HEART_PTS.push({ hx:xy[0], hy:xy[1], sz:0.5 + Math.random()*0.34, ci:Math.floor(Math.random()*3), a:1,
+              twP:Math.random()*Math.PI*2, twS:0.5 + Math.random()*1.1 });
           }
-          [0.68, 0.4].forEach(function(k){
-            var n = k > 0.5 ? 26 : 14;
-            for (var j=0;j<n;j++){
-              var xy2 = heartXY(j/n*Math.PI*2 + 0.14);
-              HEART_PTS.push({ hx:xy2[0]*k, hy:xy2[1]*k, sz:0.6 + Math.random()*0.7, twP:Math.random()*Math.PI*2, twS:0.6 + Math.random()*1.3 });
+          /* the body: finer motes filling the inside of the heart */
+          var poly = [];
+          for (var q=0;q<240;q++) poly.push(heartXY(q/240*Math.PI*2));
+          function inside(x, y){
+            var c = false;
+            for (var a2=0, b2=poly.length-1; a2<poly.length; b2=a2++){
+              var xa = poly[a2][0], ya = poly[a2][1], xb = poly[b2][0], yb = poly[b2][1];
+              if (((ya > y) !== (yb > y)) && (x < (xb - xa)*(y - ya)/(yb - ya) + xa)) c = !c;
             }
-          });
-          HEART_PTS.push({ hx:0, hy:-2, sz:1.1, twP:1.3, twS:0.9 });
+            return c;
+          }
+          var placed = 0, guard = 0;
+          while (placed < 230 && guard < 9000){
+            guard++;
+            var fx = (Math.random()*2 - 1)*16.2, fy = -17 + Math.random()*29.4;
+            if (!inside(fx, fy)) continue;
+            /* pulled a hair toward the centre, so the fill never
+               crowds the rim and the silhouette stays crisp */
+            HEART_PTS.push({ hx:fx*0.96, hy:fy, sz:0.3 + Math.random()*0.3, ci:1 + Math.floor(Math.random()*4), a:0.6,
+              twP:Math.random()*Math.PI*2, twS:0.5 + Math.random()*1.2 });
+            placed++;
+          }
         })();
-        var HEART_COLS = ["#ffd3e6","#ff9ec7","#ffb9d6","#ff86ba","#ffe6f1"];
+        var HEART_COLS = ["#ffe9f3","#ffd0e4","#ffb9d6","#ff9ec7","#ff86ba"];
         var introT0 = 0, treeFade = 0;
         /* ceremony timing: the envelope's light seed glows, sinks to the
            tree's base, then spirals upward ring by ring drawing the tree */
@@ -2224,21 +2301,21 @@ var PHOTO_DATA = [
             var spM = morphRY(1, 0, coneY(1) - 30);
             var sp = projectPt(0, spM[1], 0, ca, sa, cb, sb);
             var pulse = 1 + 0.055*Math.sin(now*0.0022);
-            var gr = 76*sp.s*pulse;
+            var gr = 84*sp.s*pulse;
             var gg = tctx.createRadialGradient(sp.x, sp.y, 1, sp.x, sp.y, gr);
-            gg.addColorStop(0, "rgba(255,150,198," + (0.30*ha) + ")");
+            gg.addColorStop(0, "rgba(255,150,198," + (0.26*ha) + ")");
             gg.addColorStop(1, "rgba(255,150,198,0)");
             tctx.fillStyle = gg;
             tctx.fillRect(sp.x - gr, sp.y - gr, gr*2, gr*2);
-            var hk = 1.78*sp.s*pulse;
+            var hk = 1.85*sp.s*pulse;
             for (var hi=0; hi<HEART_PTS.length; hi++){
               var hp2 = HEART_PTS[hi];
-              var hx = sp.x + hp2.hx*hk, hy = sp.y - (hp2.hy + 2.7)*hk;
+              var hx = sp.x + hp2.hx*hk, hy = sp.y - (hp2.hy + 2.6)*hk;
               var htw = 0.6 + 0.4*Math.sin(now*0.001*hp2.twS + hp2.twP);
-              var hpa = Math.max(0, Math.min(1, ha*htw));
-              var hrad = hp2.sz * (mobT ? 1.5 : 1.05);
-              tctx.fillStyle = HEART_COLS[hi % HEART_COLS.length];
-              tctx.globalAlpha = hpa * 0.12;
+              var hpa = Math.max(0, Math.min(1, ha*htw*hp2.a));
+              var hrad = hp2.sz * (mobT ? 1.3 : 0.92);
+              tctx.fillStyle = HEART_COLS[hp2.ci % HEART_COLS.length];
+              tctx.globalAlpha = hpa * 0.10;
               tctx.beginPath(); tctx.arc(hx, hy, hrad*3.2, 0, Math.PI*2); tctx.fill();
               tctx.globalAlpha = hpa;
               tctx.beginPath(); tctx.arc(hx, hy, hrad, 0, Math.PI*2); tctx.fill();
@@ -2256,6 +2333,10 @@ var PHOTO_DATA = [
            do the title and every control appear, ready to use. ------ */
         function startIntro(){
           introT0 = performance.now();
+          /* the tree grows up at the centre of the screen; the moment
+             it stands complete it glides a little to the left, and the
+             blessing takes the right side of the screen */
+          setTimeout(function(){ grownPose = true; layout(); }, INTRO_MS + (reduced ? 150 : 350));
           var lines = document.querySelectorAll(".b-line");
           /* the blessing comes first, once the tree has fully grown —
              the photos stay hidden behind it for now */
